@@ -5,6 +5,8 @@ srcs += files([
     'exceptions.hpp',
     'lexer.cpp',
     'lexer.hpp',
+    'options.cpp',
+    'options.hpp',
     'parser.cpp',
     'parser.hpp',
     'token.cpp',

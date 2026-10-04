@@ -1,7 +1,7 @@
 #include <iostream>
 #include <string>
 
-#include <cxxopts.hpp>
+#include "options.hpp"
 
 #include "exceptions.hpp"
 #include "parser.hpp"
@@ -20,6 +20,19 @@ bool is_empty(const std::string& line) {
 }
 
 int main(int argc, char** argv) {
+    Options::init_options(argc, argv);
+    auto options = Options::get_options();
+
+    if (options.help()) {
+        std::cout << options.get_help() << std::endl;
+        return 0;
+    }
+
+    if (options.version()) {
+        std::cout << options.get_version() << std::endl;
+        return 0;
+    }
+
     std::string line;
     while (std::getline(std::cin, line)) {
         if (is_empty(line)) {
@@ -34,11 +47,22 @@ int main(int argc, char** argv) {
             std::cout << result << std::endl;
         }
         catch (CalculatorException& e) {
-            std::cerr << "Error: " << e.what() << std::endl;
-            std::cerr << e.render_pretty(line, "> ") << std::endl;
+            if (options.color()) {
+                std::cerr << "\e[31mError\e[m: " << e.what() << std::endl;
+                std::cerr << e.render_pretty(line, "\e[33m|\e[m ") << std::endl;
+            }
+            else {
+                std::cerr << "Error: " << e.what() << std::endl;
+                std::cerr << e.render_pretty(line, "| ") << std::endl;
+            }
         }
         catch (std::exception& e) {
-            std::cerr << "Error: " << e.what() << std::endl;
+            if (options.color()) {
+                std::cerr << "\e[31mError\e[m: " << e.what() << std::endl;
+            }
+            else {
+                std::cerr << "Error: " << e.what() << std::endl;
+            }
         }
     }
     return 0;

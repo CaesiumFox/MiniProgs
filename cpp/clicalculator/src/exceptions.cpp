@@ -1,5 +1,7 @@
 #include "exceptions.hpp"
 
+#include "options.hpp"
+
 namespace {
     constexpr std::string or_list(const std::initializer_list<Token::Category>& expected) {
         const size_t size = expected.size();
@@ -82,17 +84,25 @@ Range CalculatorException::get_range() const noexcept {
 }
 
 std::string CalculatorException::render_pretty(const std::string& input, const std::string& indent) const {
+    auto color = Options::get_options().color();
+    
     std::string buildup;
     buildup += indent;
     buildup += input;
     buildup += '\n';
     buildup += indent;
+    if (color) {
+        buildup += "\e[31m";
+    }
     for (size_t i = 0; i < range.pos; i++) {
         buildup += ' ';
     }
     buildup += '^';
     for (size_t i = 1; i < range.len; i++) {
         buildup += '~';
+    }
+    if (color) {
+        buildup += "\e[m";
     }
     return buildup;
 }
@@ -181,6 +191,8 @@ DivisonByZeroException::DivisonByZeroException(
 {}
 
 std::string DivisonByZeroException::render_pretty(const std::string& input, const std::string& indent) const {
+    auto color = Options::get_options().color();
+
     Range range = get_range();
     std::string buildup;
     buildup += indent;
@@ -188,6 +200,9 @@ std::string DivisonByZeroException::render_pretty(const std::string& input, cons
     buildup += '\n';
     buildup += indent;
     size_t line_pos = 0;
+    if (color) {
+        buildup += "\e[31m";
+    }
     for (size_t i = 0; i < range.pos; i++, line_pos++) {
         if (line_pos == slash_pos) {
             buildup += '^';
@@ -203,6 +218,9 @@ std::string DivisonByZeroException::render_pretty(const std::string& input, cons
         else {
             buildup += '~';
         }
+    }
+    if (color) {
+        buildup += "\e[m";
     }
     return buildup;
 }

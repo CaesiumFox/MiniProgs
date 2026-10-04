@@ -14,16 +14,16 @@ subdir('test')
 
 calc_lib = static_library(
     'calc',
-    srcs
+    srcs,
+    dependencies: [
+        cxxopts_dep
+    ]
 )
 
 executable(
     'calc',
     main_srcs,
-    link_with: calc_lib,
-    dependencies: [
-        cxxopts_dep
-    ],
+    link_with: calc_lib
 )
 
 calc_gtest = executable(
