@@ -7,39 +7,61 @@
 
 #include "token.hpp"
 
-class UnexpectedException: public std::runtime_error {
+class CalculatorException: public std::runtime_error {
+public:
+    CalculatorException(const Range& range, const std::string& message);
+    Range get_range() const noexcept;
+    // does NOT end with '\n', but may have '\n' inside
+    virtual std::string render_pretty(const std::string& input, const std::string& indent = "") const;
+private:
+    Range range;
+};
+
+class UnexpectedException: public CalculatorException {
 public:
     template<std::same_as<Token::Category>... C>
-    UnexpectedException(const Token& actual, C... expected):
-        UnexpectedException(actual, { expected... })
+    UnexpectedException(const Range& range, const std::string_view actual, C... expected):
+        UnexpectedException(range, actual, { expected... })
     {}
 
-    UnexpectedException(const Token& actual, const std::initializer_list<Token::Category>& expected);
+    UnexpectedException(
+        const Range& range,
+        const std::string_view actual,
+        const std::initializer_list<Token::Category>& expected
+    );
 };
 
-class UnknownIDException: public std::runtime_error {
+class UnknownIDException: public CalculatorException {
 public:
-    UnknownIDException(std::string_view snippet);
+    UnknownIDException(const Range& range, const std::string_view snippet);
 };
 
-class UnknownFunctionException: public std::runtime_error {
+class UnknownFunctionException: public CalculatorException {
 public:
-    UnknownFunctionException(std::string_view snippet);
+    UnknownFunctionException(const Range& range, const std::string_view snippet);
 };
 
-class WrongFunctionArgumentCountException: public std::runtime_error {
+class ParseNumberException: public CalculatorException {
 public:
-    WrongFunctionArgumentCountException(std::string_view func_name, size_t count);
+    ParseNumberException(const Range& range, const std::string_view snippet);
 };
 
-class DivisonByZeroException: public std::runtime_error {
+class WrongFunctionArgumentCountException: public CalculatorException {
 public:
-    DivisonByZeroException();
+    WrongFunctionArgumentCountException(const Range& range, const std::string_view func_name, size_t count);
 };
 
-class ArithmeticException: public std::runtime_error {
+class DivisonByZeroException: public CalculatorException {
 public:
-    ArithmeticException(std::string_view func_name);
+    DivisonByZeroException(const Range& range, const size_t slash_pos);
+    virtual std::string render_pretty(const std::string& input, const std::string& indent = "") const override;
+private:
+    size_t slash_pos;
+};
+
+class ArithmeticException: public CalculatorException {
+public:
+    ArithmeticException(const Range& range, const std::string_view func_name);
 };
 
 #endif // include guard

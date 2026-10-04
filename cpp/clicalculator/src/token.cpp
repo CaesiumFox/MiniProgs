@@ -3,8 +3,35 @@
 #include <iomanip>
 #include <string>
 #include <sstream>
+#include <type_traits>
+
+namespace {
+    template<typename T>
+    constexpr T min(T a, T b) {
+        return a < b ? a : b;
+    }
+
+    template<typename T>
+    constexpr T max(T a, T b) {
+        return a < b ? b : a;
+    }
+}
+
+Range Range::sup(this const Range& lhs, const Range& rhs) noexcept {
+    return Range{
+        .pos = min(lhs.pos, rhs.pos),
+        .len = max(lhs.pos + lhs.len, rhs.pos + rhs.len) - min(lhs.pos, rhs.pos)
+    };
+}
 
 bool Token::operator == (const Token&) const = default;
+
+Range Token::get_range() const noexcept {
+    return Range{
+        .pos = position,
+        .len = snippet.size()
+    };
+}
 
 std::string Token::to_string() const {
     std::ostringstream out;

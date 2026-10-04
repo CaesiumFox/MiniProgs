@@ -17,7 +17,7 @@ std::unique_ptr<Node> Parser::parse() {
 
     Token token_0 = lexer.peek();
     if (token_0.category != END_OF_INPUT) {
-        throw UnexpectedException(token_0, END_OF_INPUT);
+        throw UnexpectedException(token_0.get_range(), token_0.snippet, END_OF_INPUT);
     }
     
     return expr;
@@ -61,13 +61,15 @@ std::unique_ptr<Node> Parser::parse_expr() {
         case PLUS: {
             lexer.advance();
             auto next = parse_term();
-            buildup = std::make_unique<BinaryAdd>(std::move(buildup), std::move(next));
+            auto range = buildup->get_range().sup(next->get_range());
+            buildup = std::make_unique<BinaryAdd>(range, token_0.get_range(), std::move(buildup), std::move(next));
             break;
         }
         case MINUS: {
             lexer.advance();
             auto next = parse_term();
-            buildup = std::make_unique<BinarySub>(std::move(buildup), std::move(next));
+            auto range = buildup->get_range().sup(next->get_range());
+            buildup = std::make_unique<BinarySub>(range, token_0.get_range(), std::move(buildup), std::move(next));
             break;
         }
         default:
@@ -89,25 +91,29 @@ std::unique_ptr<Node> Parser::parse_term() {
         case STAR: {
             lexer.advance();
             auto next = parse_unary();
-            buildup = std::make_unique<BinaryMul>(std::move(buildup), std::move(next));
+            auto range = buildup->get_range().sup(next->get_range());
+            buildup = std::make_unique<BinaryMul>(range, token_0.get_range(), std::move(buildup), std::move(next));
             break;
         }
         case SLASH: {
             lexer.advance();
             auto next = parse_unary();
-            buildup = std::make_unique<BinaryRealDiv>(std::move(buildup), std::move(next));
+            auto range = buildup->get_range().sup(next->get_range());
+            buildup = std::make_unique<BinaryRealDiv>(range, token_0.get_range(), std::move(buildup), std::move(next));
             break;
         }
         case KW_DIV: {
             lexer.advance();
             auto next = parse_unary();
-            buildup = std::make_unique<BinaryIntDiv>(std::move(buildup), std::move(next));
+            auto range = buildup->get_range().sup(next->get_range());
+            buildup = std::make_unique<BinaryIntDiv>(range, token_0.get_range(), std::move(buildup), std::move(next));
             break;
         }
         case KW_MOD: {
             lexer.advance();
             auto next = parse_unary();
-            buildup = std::make_unique<BinaryMod>(std::move(buildup), std::move(next));
+            auto range = buildup->get_range().sup(next->get_range());
+            buildup = std::make_unique<BinaryMod>(range, token_0.get_range(), std::move(buildup), std::move(next));
             break;
         }
         default:
@@ -125,7 +131,8 @@ std::unique_ptr<Node> Parser::parse_unary() {
     case MINUS: {
         lexer.advance();
         auto power = parse_power();
-        return std::make_unique<UnaryMinus>(std::move(power));
+        auto range = token_0.get_range().sup(power->get_range());
+        return std::make_unique<UnaryMinus>(range, std::move(power));
     }
     case PLUS:
         lexer.advance();
@@ -144,7 +151,8 @@ std::unique_ptr<Node> Parser::parse_power() {
     if (token_0.category == CIRCUMFLEX) {
         lexer.advance();
         auto unary = parse_unary();
-        return std::make_unique<BinaryPow>(std::move(unit), std::move(unary));
+        auto range = unit->get_range().sup(unary->get_range());
+        return std::make_unique<BinaryPow>(range, token_0.get_range(), std::move(unit), std::move(unary));
     }
     return unit;
 }
@@ -161,27 +169,28 @@ std::unique_ptr<Node> Parser::parse_unit() {
         return subexpr;
     }
     case NUMBER: {
-        return std::make_unique<NumberNode>(token_0.snippet);
+        return std::make_unique<NumberNode>(token_0.get_range(), token_0.snippet);
     }
     case ID: {
         Token token_1 = lexer.peek();
         if (token_1.category == LEFT_PARENTHESIS) {
             lexer.advance();
             auto list = parse_expr_list();
-            consume_token(RIGHT_PARENTHESIS);
-            return std::make_unique<Function>(token_0.snippet, std::move(list));
+            auto closing = consume_token(RIGHT_PARENTHESIS);
+            auto range = token_0.get_range().sup(closing.get_range());
+            return std::make_unique<Function>(range, token_0.snippet, std::move(list));
         }
-        return std::make_unique<IDNode>(token_0.snippet);
+        return std::make_unique<IDNode>(token_0.get_range(), token_0.snippet);
     }
     default:
-        throw UnexpectedException(token_0, LEFT_PARENTHESIS, NUMBER, ID);
+        throw UnexpectedException(token_0.get_range(), token_0.snippet, LEFT_PARENTHESIS, NUMBER, ID);
     }
 }
 
 Token Parser::consume_token(Token::Category category) {
     Token token = lexer.get();
     if (token.category != category) {
-        throw UnexpectedException(token, category);
+        throw UnexpectedException(token.get_range(), token.snippet, category);
     }
     return token;
 }

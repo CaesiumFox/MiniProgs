@@ -57,138 +57,143 @@ namespace {
         { "pi"sv, std::numbers::pi },
     });
 
-    using MathFunction = std::function<double(const std::vector<double>&)>;
+    using MathFunction = std::function<double(const Range&, const std::vector<double>&)>;
 
-    void assure_arg_count(std::string_view name, size_t count, const std::vector<double>& args) {
+    void assure_arg_count(
+        const Range& range,
+        std::string_view name,
+        size_t count,
+        const std::vector<double>& args
+    ) {
         if (args.size() != count) {
-            throw WrongFunctionArgumentCountException(name, count);
+            throw WrongFunctionArgumentCountException(range, name, count);
         }
     }
 
     const auto FUNCTIONS = make_array_dict<MathFunction>({
         {
             "sin"sv,
-            [](const std::vector<double>& args) {
-                assure_arg_count("sin"sv, 1, args);
+            [](const Range& range, const std::vector<double>& args) {
+                assure_arg_count(range, "sin"sv, 1, args);
                 return std::sin(args[0]);
             }
         },
         {
             "cos"sv,
-            [](const std::vector<double>& args) {
-                assure_arg_count("cos"sv, 1, args);
+            [](const Range& range, const std::vector<double>& args) {
+                assure_arg_count(range, "cos"sv, 1, args);
                 return std::cos(args[0]);
             }
         },
         {
             "tan"sv,
-            [](const std::vector<double>& args) {
-                assure_arg_count("tan"sv, 1, args);
+            [](const Range& range, const std::vector<double>& args) {
+                assure_arg_count(range, "tan"sv, 1, args);
                 return std::tan(args[0]);
             }
         },
         {
             "asin"sv,
-            [](const std::vector<double>& args) {
-                assure_arg_count("asin"sv, 1, args);
+            [](const Range& range, const std::vector<double>& args) {
+                assure_arg_count(range, "asin"sv, 1, args);
                 return std::asin(args[0]);
             }
         },
         {
             "acos"sv,
-            [](const std::vector<double>& args) {
-                assure_arg_count("acos"sv, 1, args);
+            [](const Range& range, const std::vector<double>& args) {
+                assure_arg_count(range, "acos"sv, 1, args);
                 return std::acos(args[0]);
             }
         },
         {
             "atan"sv,
-            [](const std::vector<double>& args) {
-                assure_arg_count("atan"sv, 1, args);
+            [](const Range& range, const std::vector<double>& args) {
+                assure_arg_count(range, "atan"sv, 1, args);
                 return std::atan(args[0]);
             }
         },
         {
             "sinh"sv,
-            [](const std::vector<double>& args) {
-                assure_arg_count("sinh"sv, 1, args);
+            [](const Range& range, const std::vector<double>& args) {
+                assure_arg_count(range, "sinh"sv, 1, args);
                 return std::sinh(args[0]);
             }
         },
         {
             "cosh"sv,
-            [](const std::vector<double>& args) {
-                assure_arg_count("cosh"sv, 1, args);
+            [](const Range& range, const std::vector<double>& args) {
+                assure_arg_count(range, "cosh"sv, 1, args);
                 return std::cosh(args[0]);
             }
         },
         {
             "tanh"sv,
-            [](const std::vector<double>& args) {
-                assure_arg_count("tanh"sv, 1, args);
+            [](const Range& range, const std::vector<double>& args) {
+                assure_arg_count(range, "tanh"sv, 1, args);
                 return std::tanh(args[0]);
             }
         },
         {
             "asinh"sv,
-            [](const std::vector<double>& args) {
-                assure_arg_count("asinh"sv, 1, args);
+            [](const Range& range, const std::vector<double>& args) {
+                assure_arg_count(range, "asinh"sv, 1, args);
                 return std::asinh(args[0]);
             }
         },
         {
             "acosh"sv,
-            [](const std::vector<double>& args) {
-                assure_arg_count("acosh"sv, 1, args);
+            [](const Range& range, const std::vector<double>& args) {
+                assure_arg_count(range, "acosh"sv, 1, args);
                 return std::acosh(args[0]);
             }
         },
         {
             "atanh"sv,
-            [](const std::vector<double>& args) {
-                assure_arg_count("atanh"sv, 1, args);
+            [](const Range& range, const std::vector<double>& args) {
+                assure_arg_count(range, "atanh"sv, 1, args);
                 return std::atanh(args[0]);
             }
         },
         {
             "sqrt"sv,
-            [](const std::vector<double>& args) {
-                assure_arg_count("sqrt"sv, 1, args);
+            [](const Range& range, const std::vector<double>& args) {
+                assure_arg_count(range, "sqrt"sv, 1, args);
                 return std::sqrt(args[0]);
             }
         },
         {
             "cbrt"sv,
-            [](const std::vector<double>& args) {
-                assure_arg_count("cbrt"sv, 1, args);
+            [](const Range& range, const std::vector<double>& args) {
+                assure_arg_count(range, "cbrt"sv, 1, args);
                 return std::cbrt(args[0]);
             }
         },
         {
             "log"sv,
-            [](const std::vector<double>& args) {
-                assure_arg_count("log"sv, 2, args);
+            [](const Range& range, const std::vector<double>& args) {
+                assure_arg_count(range, "log"sv, 2, args);
                 return std::log(args[1]) / std::log(args[0]);
             }
         },
         {
             "ln"sv,
-            [](const std::vector<double>& args) {
-                assure_arg_count("log"sv, 2, args);
+            [](const Range& range, const std::vector<double>& args) {
+                assure_arg_count(range, "log"sv, 2, args);
                 return std::log(args[1]) / std::log(std::numbers::e);
             }
         },
         {
             "lg"sv,
-            [](const std::vector<double>& args) {
-                assure_arg_count("log"sv, 2, args);
+            [](const Range& range, const std::vector<double>& args) {
+                assure_arg_count(range, "log"sv, 2, args);
                 return std::log(args[1]) / std::log(10.0);
             }
         },
         {
             "lb"sv,
-            [](const std::vector<double>& args) {
-                assure_arg_count("log"sv, 2, args);
+            [](const Range& range, const std::vector<double>& args) {
+                assure_arg_count(range, "log"sv, 2, args);
                 return std::log(args[1]) / std::log(2.0);
             }
         },
@@ -199,23 +204,28 @@ namespace {
 
 // Node
 
-Node::~Node() = default;
+Node::Node(const Range& range) noexcept:
+    range(range)
+{}
+
+Node::~Node() noexcept = default;
 
 std::string Node::to_string() const {
     return "(node)";
+}
+
+Range Node::get_range() const noexcept {
+    return range;
 }
 
 
 
 // IDNode
 
-IDNode::IDNode(std::string_view snippet)
-try:
-    id(snippet)
+IDNode::IDNode(const Range& range, std::string_view snippet):
+    Node(range),
+    id(snippet) // std::length_error
 {}
-catch (std::length_error& e) {
-    throw; // TODO: exception
-}
 
 double IDNode::evaluate() const {
     if (
@@ -229,7 +239,7 @@ double IDNode::evaluate() const {
     ) {
         return it->second;
     }
-    throw UnknownIDException(id);
+    throw UnknownIDException(get_range(), id);
 }
 
 std::string IDNode::to_string() const {
@@ -240,26 +250,25 @@ std::string IDNode::to_string() const {
 
 // NumberNode
 
-NumberNode::NumberNode(std::string_view snippet)
-try:
-    value(std::stod(std::string(snippet)))
+NumberNode::NumberNode(const Range& range, std::string_view snippet):
+    Node(range),
+    value(snippet) // std::length_error
 {}
-catch (std::invalid_argument& e) {
-    throw; // TODO: exception
-}
-catch (std::out_of_range& e) {
-    throw; // TODO: exception
-}
-catch (std::length_error& e) {
-    throw; // TODO: exception
-}
 
 double NumberNode::evaluate() const {
-    return value;
+    try {
+        return std::stod(value);
+    }
+    catch (std::invalid_argument& e) {
+        throw ParseNumberException(get_range(), value);
+    }
+    catch (std::out_of_range& e) {
+        throw ParseNumberException(get_range(), value);
+    }
 }
 
 std::string NumberNode::to_string() const {
-    return "(number " + std::to_string(value) + ")";
+    return "(number " + value + ")";
 }
 
 
@@ -267,8 +276,10 @@ std::string NumberNode::to_string() const {
 // UnaryOperation
 
 UnaryOperation::UnaryOperation(
+    const Range& range,
     std::unique_ptr<Node>&& subexpr
 ):
+    Node(range),
     subexpr(std::move(subexpr))
 {}
 
@@ -297,9 +308,13 @@ std::string UnaryMinus::operation_symbol() const {
 // BinaryOperation
 
 BinaryOperation::BinaryOperation(
+    const Range& range,
+    const Range& op_range,
     std::unique_ptr<Node>&& left,
     std::unique_ptr<Node>&& right
 ):
+    Node(range),
+    op_range(op_range),
     left(std::move(left)),
     right(std::move(right))
 {}
@@ -310,6 +325,10 @@ double BinaryOperation::evaluate() const {
 
 std::string BinaryOperation::to_string() const {
     return "(" + left->to_string() + " " + operation_symbol() + " " + right->to_string() + ")";
+}
+
+Range BinaryOperation::get_op_range() const {
+    return op_range;
 }
 
 std::string BinaryOperation::operation_symbol() const {
@@ -341,6 +360,9 @@ std::string BinaryMul::operation_symbol() const {
 }
 
 double BinaryRealDiv::operation(double left, double right) const {
+    if (right == 0.0) {
+        throw DivisonByZeroException(get_range(), get_op_range().pos);
+    }
     return left / right;
 }
 
@@ -378,10 +400,12 @@ std::string BinaryPow::operation_symbol() const {
 // Function
 
 Function::Function(
+    const Range& range,
     std::string_view name,
     std::vector<std::unique_ptr<Node>>&& args
 )
 try:
+    Node(range),
     name(name),
     args(std::move(args))
 {}
@@ -405,10 +429,10 @@ double Function::evaluate() const {
         );
         it != FUNCTIONS.end() && it->first == name
     ) {
-        return it->second(number_args);
+        return it->second(get_range(), number_args);
     }
 
-    throw UnknownFunctionException(name);
+    throw UnknownFunctionException(get_range(), name);
 }
 
 std::string Function::to_string() const {

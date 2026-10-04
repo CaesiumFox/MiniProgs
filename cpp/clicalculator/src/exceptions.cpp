@@ -70,47 +70,152 @@ namespace {
     }
 }
 
+
+
+CalculatorException::CalculatorException(const Range& range, const std::string& message):
+    runtime_error(message),
+    range(range)
+{}
+
+Range CalculatorException::get_range() const noexcept {
+    return range;
+}
+
+std::string CalculatorException::render_pretty(const std::string& input, const std::string& indent) const {
+    std::string buildup;
+    buildup += indent;
+    buildup += input;
+    buildup += '\n';
+    buildup += indent;
+    for (size_t i = 0; i < range.pos; i++) {
+        buildup += ' ';
+    }
+    buildup += '^';
+    for (size_t i = 1; i < range.len; i++) {
+        buildup += '~';
+    }
+    return buildup;
+}
+
+
+
 UnexpectedException::UnexpectedException(
-    const Token& actual,
+    const Range& range,
+    const std::string_view actual,
     const std::initializer_list<Token::Category>& expected
 ):
-    runtime_error(std::format(
-        "At {}: expected {}, but got {}",
-        actual.position,
-        or_list(expected),
-        quote(actual.snippet)
-    ))
+    CalculatorException(
+        range,
+        std::format(
+            "At {}: expected {}, but got {}",
+            range.pos,
+            or_list(expected),
+            quote(actual)
+        )
+    )
 {}
 
-UnknownIDException::UnknownIDException(std::string_view snippet):
-    runtime_error(std::format(
-        "Unknown id: {}",
-        quote(snippet)
-    ))
+UnknownIDException::UnknownIDException(
+    const Range& range,
+    const std::string_view snippet
+):
+    CalculatorException(
+        range,
+        std::format(
+            "Unknown id: {}",
+            quote(snippet)
+        )
+    )
 {}
 
-UnknownFunctionException::UnknownFunctionException(std::string_view snippet):
-    runtime_error(std::format(
-        "Unknown function: {}",
-        quote(snippet)
-    ))
+UnknownFunctionException::UnknownFunctionException(
+    const Range& range,
+    const std::string_view snippet
+):
+    CalculatorException(
+        range,
+        std::format(
+            "Unknown function: {}",
+            quote(snippet)
+        )
+    )
 {}
 
-WrongFunctionArgumentCountException::WrongFunctionArgumentCountException(std::string_view func_name, size_t count):
-    runtime_error(std::format(
-        "Wrong number of arguments ({}) provided to function {}",
-        count,
-        func_name
-    ))
+ParseNumberException::ParseNumberException(
+    const Range& range,
+    const std::string_view snippet
+):
+    CalculatorException(
+        range,
+        std::format(
+            "Failed to parse number: {}",
+            quote(snippet)
+        )
+    )
 {}
 
-DivisonByZeroException::DivisonByZeroException():
-    runtime_error("Division by zero")
+WrongFunctionArgumentCountException::WrongFunctionArgumentCountException(
+    const Range& range,
+    const std::string_view func_name,
+    size_t count
+):
+    CalculatorException(
+        range,
+        std::format(
+            "Wrong number of arguments ({}) provided to function {}",
+            count,
+            func_name
+        )
+    )
 {}
 
-ArithmeticException::ArithmeticException(std::string_view func_name):
-    runtime_error(std::format(
-        "Function {} failed",
-        func_name
-    ))
+DivisonByZeroException::DivisonByZeroException(
+    const Range& range,
+    size_t slash_pos
+):
+    CalculatorException(
+        range,
+        "Division by zero"
+    ),
+    slash_pos(slash_pos)
+{}
+
+std::string DivisonByZeroException::render_pretty(const std::string& input, const std::string& indent) const {
+    Range range = get_range();
+    std::string buildup;
+    buildup += indent;
+    buildup += input;
+    buildup += '\n';
+    buildup += indent;
+    size_t line_pos = 0;
+    for (size_t i = 0; i < range.pos; i++, line_pos++) {
+        if (line_pos == slash_pos) {
+            buildup += '^';
+        }
+        else {
+            buildup += ' ';
+        }
+    }
+    for (size_t i = 0; i < range.len; i++, line_pos++) {
+        if (line_pos == slash_pos) {
+            buildup += '^';
+        }
+        else {
+            buildup += '~';
+        }
+    }
+    return buildup;
+}
+
+ArithmeticException::ArithmeticException(
+    const Range& range,
+    const std::string_view func_name
+):
+    CalculatorException(
+        range,
+        std::format(
+            "Function {} failed",
+            func_name
+        )
+    ) 
 {}

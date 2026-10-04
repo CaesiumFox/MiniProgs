@@ -1,9 +1,9 @@
 #include <iostream>
 #include <string>
-#include <exception>
 
 #include <cxxopts.hpp>
 
+#include "exceptions.hpp"
 #include "parser.hpp"
 
 template<char... C>
@@ -26,12 +26,16 @@ int main(int argc, char** argv) {
             continue;
         }
 
-        Parser parser(std::move(line));
+        Parser parser(line);
 
         try {
             auto tree = parser.parse();
             double result = tree->evaluate();
             std::cout << result << std::endl;
+        }
+        catch (CalculatorException& e) {
+            std::cerr << "Error: " << e.what() << std::endl;
+            std::cerr << e.render_pretty(line, "> ") << std::endl;
         }
         catch (std::exception& e) {
             std::cerr << "Error: " << e.what() << std::endl;
