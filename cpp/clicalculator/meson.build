@@ -3,7 +3,7 @@ project('clicalculator', 'cpp', default_options: ['cpp_std=c++23'])
 cxxopts_dep = dependency('cxxopts')
 gtest_dep = dependency('gtest')
 gmock_dep = dependency('gmock')
-    thread_dep = dependency('threads')
+thread_dep = dependency('threads')
 
 srcs = []
 main_srcs = []
