@@ -179,22 +179,22 @@ namespace {
         {
             "ln"sv,
             [](const Range& range, const std::vector<double>& args) {
-                assure_arg_count(range, "log"sv, 2, args);
-                return std::log(args[1]) / std::log(std::numbers::e);
+                assure_arg_count(range, "ln"sv, 1, args);
+                return std::log(args[0]) / std::log(std::numbers::e);
             }
         },
         {
             "lg"sv,
             [](const Range& range, const std::vector<double>& args) {
-                assure_arg_count(range, "log"sv, 2, args);
-                return std::log(args[1]) / std::log(10.0);
+                assure_arg_count(range, "lg"sv, 1, args);
+                return std::log(args[0]) / std::log(10.0);
             }
         },
         {
             "lb"sv,
             [](const Range& range, const std::vector<double>& args) {
-                assure_arg_count(range, "log"sv, 2, args);
-                return std::log(args[1]) / std::log(2.0);
+                assure_arg_count(range, "lb"sv, 1, args);
+                return std::log(args[0]) / std::log(2.0);
             }
         },
     });
