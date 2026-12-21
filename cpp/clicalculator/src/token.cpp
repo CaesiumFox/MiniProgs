@@ -89,5 +89,4 @@ const std::string_view Token::category_symbol(Token::Category category) noexcept
     case INVALID_ALNUM: return "<invalid alphanumeric>";
     default: return "<unknown>";
     }
-
 }
