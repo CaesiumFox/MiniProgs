@@ -371,6 +371,9 @@ std::string BinaryRealDiv::operation_symbol() const {
 }
 
 double BinaryIntDiv::operation(double left, double right) const {
+    if (right == 0.0) {
+        throw DivisonByZeroException(get_range(), get_op_range().pos);
+    }
     double m = real_fmod(left, right);
     return std::round((left - m) / right);
 }
@@ -380,6 +383,9 @@ std::string BinaryIntDiv::operation_symbol() const {
 }
 
 double BinaryMod::operation(double left, double right) const {
+    if (right == 0.0) {
+        throw DivisonByZeroException(get_range(), get_op_range().pos);
+    }
     return real_fmod(left, right);
 }
 
