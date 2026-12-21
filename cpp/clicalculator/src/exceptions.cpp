@@ -191,7 +191,7 @@ DivisonByZeroException::DivisonByZeroException(
         range,
         std::format(
             "At {}: division by zero",
-            range.pos
+            slash_pos
         )
     ),
     slash_pos(slash_pos)
