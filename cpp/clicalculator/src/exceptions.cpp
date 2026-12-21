@@ -132,7 +132,8 @@ UnknownIDException::UnknownIDException(
     CalculatorException(
         range,
         std::format(
-            "Unknown id: {}",
+            "At {}: unknown id: {}",
+            range.pos,
             quote(snippet)
         )
     )
@@ -145,7 +146,8 @@ UnknownFunctionException::UnknownFunctionException(
     CalculatorException(
         range,
         std::format(
-            "Unknown function: {}",
+            "At {}: unknown function: {}",
+            range.pos,
             quote(snippet)
         )
     )
@@ -158,7 +160,8 @@ ParseNumberException::ParseNumberException(
     CalculatorException(
         range,
         std::format(
-            "Failed to parse number: {}",
+            "At {}: failed to parse number: {}",
+            range.pos,
             quote(snippet)
         )
     )
@@ -172,7 +175,8 @@ WrongFunctionArgumentCountException::WrongFunctionArgumentCountException(
     CalculatorException(
         range,
         std::format(
-            "Wrong number of arguments ({}) provided to function {}",
+            "At {}: wrong number of arguments ({}) provided to function {}",
+            range.pos,
             count,
             func_name
         )
@@ -185,7 +189,10 @@ DivisonByZeroException::DivisonByZeroException(
 ):
     CalculatorException(
         range,
-        "Division by zero"
+        std::format(
+            "At {}: division by zero",
+            range.pos
+        )
     ),
     slash_pos(slash_pos)
 {}
@@ -232,8 +239,9 @@ ArithmeticException::ArithmeticException(
     CalculatorException(
         range,
         std::format(
-            "Function {} failed",
+            "At {}: function {} failed",
+            range.pos,
             func_name
         )
-    ) 
+    )
 {}
