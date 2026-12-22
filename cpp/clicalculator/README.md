@@ -19,7 +19,6 @@ expr
   -> '-' expr
   -> expr '*' expr
   -> expr '/' expr
-  -> expr '%' expr
   -> expr 'div' expr
   -> expr 'mod' expr
   -> expr '^' expr
