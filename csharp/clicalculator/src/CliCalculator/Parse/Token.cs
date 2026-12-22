@@ -5,7 +5,6 @@ public struct Token
     public TokenCategory Category;
     public int Position;
     public int Size;
-    public string Input;
 
     public readonly string Symbol { get => CategorySymbol(Category); }
     public Range Range { get => new() { Position = Position, Length = Size };  }

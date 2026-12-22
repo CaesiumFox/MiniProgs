@@ -88,7 +88,6 @@ public class Lexer
                 Category = TokenCategory.EndOfInput,
                 Position = cursor,
                 Size = 0,
-                Input = _input,
             };
         }
 
@@ -100,7 +99,6 @@ public class Lexer
                     Category = CategorizeAlnum(_input.AsSpan(cursor, scannedSize)),
                     Position = cursor,
                     Size = scannedSize,
-                    Input = _input,
                 };
             }
         }
@@ -113,7 +111,6 @@ public class Lexer
                     Category = category,
                     Position = cursor,
                     Size = scannedSize,
-                    Input = _input,
                 };
             }
         }
@@ -123,7 +120,6 @@ public class Lexer
             Category = TokenCategory.Error,
             Position = cursor,
             Size = 1,
-            Input = _input,
         };
     }
 
