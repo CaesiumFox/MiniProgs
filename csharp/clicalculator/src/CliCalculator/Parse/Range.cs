@@ -7,9 +7,10 @@ public struct Range
 
     public Range Sup(Range rhs)
     {
-        return new Range{
+        return new Range
+        {
             Position = Math.Min(Position, rhs.Position),
-            Length = Math.Max(Position + Length, rhs.Position + rhs.Length) - Math.Min(Position, rhs.Length)
+            Length = Math.Max(Position + Length, rhs.Position + rhs.Length) - Math.Min(Position, rhs.Position)
         };
     }
 }
