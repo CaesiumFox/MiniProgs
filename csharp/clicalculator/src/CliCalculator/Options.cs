@@ -24,7 +24,7 @@ internal class Options
         _helpString =
             "CLI interactive calculator\r\n" +
             "Usage:\r\n" +
-            "  CLICalculator [OPTION...]\r\n" +
+            "  <program> [OPTION...]\r\n" +
             "\r\n" +
             "      --help     Print help\r\n" +
             "      --version  Print version\r\n" +

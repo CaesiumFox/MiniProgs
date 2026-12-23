@@ -14,7 +14,7 @@ dotnet build clicalculator.slnx
 ## Usage
 
 ```
-CLICalculator [OPTION...]
+<program> [OPTION...]
 
       --help     Print help
       --version  Print version

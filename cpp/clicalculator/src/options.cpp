@@ -5,7 +5,7 @@
 Options Options::instance = Options();
 
 void Options::init_options(int argc, char** argv) {
-    cxxopts::Options options("CLICalculator", "CLI interactive calculator");
+    cxxopts::Options options("calc", "CLI interactive calculator");
     options.add_options()
         ("help", "Print help")
         ("version", "Print version")
@@ -18,7 +18,7 @@ void Options::init_options(int argc, char** argv) {
     instance.option_version = result["version"].as<bool>();
     instance.option_color = result["color"].as<bool>();
     instance.help_string = options.help();
-    instance.version_string = options.program() + " " + VERSION;
+    instance.version_string = "CLICalculator " + VERSION;
 }
 
 const Options& Options::get_options() noexcept {

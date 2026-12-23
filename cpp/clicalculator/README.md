@@ -18,7 +18,7 @@ meson test -C build
 ## Usage
 
 ```
-CLICalculator [OPTION...]
+<program> [OPTION...]
 
       --help     Print help
       --version  Print version
