@@ -123,25 +123,30 @@ public class Lexer
         };
     }
 
-    private static bool IsWhitespace(char c) {
+    private static bool IsWhitespace(char c)
+    {
         return c == ' ' || c == '\n' || c == '\t';
     }
 
-    private static bool IsAlpha(char c) {
+    private static bool IsAlpha(char c)
+    {
         return (c >= 'a' && c <= 'z')
             || (c >= 'A' && c <= 'Z')
             || c == '_';
     }
 
-    private static bool IsDigit(char c) {
+    private static bool IsDigit(char c)
+    {
         return c >= '0' && c <= '9';
     }
 
-    private static bool IsAlnum(char c) {
+    private static bool IsAlnum(char c)
+    {
         return IsAlpha(c) || IsDigit(c);
     }
 
-    private static bool IsNumberSeparator(char c) {
+    private static bool IsNumberSeparator(char c)
+    {
         return c == '.';
     }
 
