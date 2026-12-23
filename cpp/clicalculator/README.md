@@ -5,6 +5,16 @@
 Input: stdin
 Output: stdout/stderr
 
+## Usage
+
+```
+CLICalculator [OPTION...]
+
+      --help     Print help
+      --version  Print version
+      --color    Use color (default: true)
+```
+
 ## Grammar
 
 Abstract grammar:
