@@ -3,6 +3,7 @@
 ## IO
 
 Input: stdin
+
 Output: stdout/stderr
 
 ## Build & Run
