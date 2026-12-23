@@ -9,7 +9,7 @@ Output: stdout/stderr
 ## Build
 
 ```bash
-dotnet build clicalculator.slnx
+dotnet build CliCalculator.csproj
 ```
 
 ## Usage
