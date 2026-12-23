@@ -5,6 +5,16 @@
 Input: stdin
 Output: stdout/stderr
 
+## Build & Run
+
+```bash
+meson setup build  # Requires internet to download dependencies
+meson compile -C build
+meson test -C build
+./build/calc  # For unix-like
+./build/calc.exe  # For Windows
+```
+
 ## Usage
 
 ```

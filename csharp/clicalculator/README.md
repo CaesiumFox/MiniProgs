@@ -5,6 +5,12 @@
 Input: stdin
 Output: stdout/stderr
 
+## Build
+
+```bash
+dotnet build clicalculator.slnx
+```
+
 ## Usage
 
 ```
